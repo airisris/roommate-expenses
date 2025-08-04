@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
-import { Toaster } from "sonner";
 import { Link as RouterLink } from "react-router";
 import {
   Typography,
@@ -43,15 +42,6 @@ function HomePage() {
 
   const [expenses, setExpenses] = useState(normalizedExpenses);
 
-  const defaultCategories = [
-    { id: "default1", label: "Rent" },
-    { id: "default2", label: "Utilities" },
-    { id: "default3", label: "Food & Groceries" },
-    { id: "default4", label: "Supplies" },
-    { id: "default5", label: "Entertainment" },
-    { id: "default6", label: "Other" },
-  ];
-
   // load custom categories
   const customCategoriesInLocalStorage =
     localStorage.getItem("customCategories");
@@ -59,7 +49,6 @@ function HomePage() {
     ? JSON.parse(customCategoriesInLocalStorage)
     : [];
 
-  const combinedCategories = [...defaultCategories, ...customCategories];
   // create useStates for filtering
   const [selectedCategory, setSelectedCategory] = useState("allRoommates");
   const [sortBy, setSortBy] = useState("updated");
@@ -90,7 +79,6 @@ function HomePage() {
       if (!moneyOwnedMap[payerId]) {
         moneyOwnedMap[payerId] = { moneyPaid: 0, moneyOwed: 0 };
       }
-      const paidRoommates = expense.paidRoommates || [];
       const unpaidRoommates = expense.expenseRoommates.filter(
         (rId) => !expense.paidRoommates?.includes(rId)
       );

@@ -28,7 +28,7 @@ function App() {
           },
         }} /> 
     </Router>
-  ); //hoho toaster ada warna
+  );
 }
 
 export default App;

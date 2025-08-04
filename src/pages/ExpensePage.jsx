@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useEffect } from "react";
 import {
   Paper,
   Typography,
@@ -27,8 +26,6 @@ import TableRow from "@mui/material/TableRow";
 function ExpensePage() {
   const [sortBy, setSortBy] = useState("allExpenses");
   const [selectedCategory, setSelectedCategory] = useState("all");
-
-  
 
   // define default category
   const defaultCategories = [
